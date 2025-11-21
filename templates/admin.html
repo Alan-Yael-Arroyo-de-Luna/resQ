@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel de Administración</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+  <link rel="icon" href="{{ url_for('static', filename='images/logo.png') }}" type="image/png">
+</head>
+<body>
+  <div class="admin-container">
+    <header class="admin-header">
+      <h1>Panel de Administración</h1>
+    </header>
+
+    <nav class="admin-nav">
+      <form action="{{ url_for('Cerrar_sesion') }}" method="get">
+        <button type="submit" class="btn-logout">Cerrar sesión</button>
+      </form>
+    </nav>
+
+    <main class="admin-main">
+
+      <!-- Animales -->
+      <section class="card">
+        <div class="card-top">
+          <div>
+            <h2>Gestión de Animales</h2>
+            <p>Agrega, edita o elimina registros de animales.</p>
+          </div>
+          <div class="btn-group" style="margin-left:auto;">
+            <a href="{{ url_for('nuevo_animal') }}" class="btn-accent">Nuevo Animal</a>
+            <a href="{{ url_for('eliminar_animal') }}" class="btn-muted">Eliminar</a>
+          </div>
+        </div>
+
+        <!-- Barra de búsqueda y flechas -->
+        <div class="search-controls">
+          <input type="text" id="searchAnimales" placeholder="Buscar animales..." />
+          <div class="card-top" style="gap:0.5rem;">
+            <p style="margin:0 6px 0 0;">Mostrar</p>
+            <select name="cantidad" class="select-bonito" id="cant" >
+              <option value="5">5</option>
+              <option value="10">10</option>
+              <option value="15">15</option>
+              <option value="20">20</option>
+              <option value="25">25</option>
+              <option value="30">30</option>
+            </select>
+          </div>
+
+          <button id="prevPageAnimales" class="arrow-btn" aria-label="Página anterior">▲</button>
+          <span id="pageIndicatorAnimales">1</span>
+          <button id="nextPageAnimales" class="arrow-btn" aria-label="Página siguiente">▼</button>
+        </div>
+
+        <div class="card-table">
+          <table class="mi-tabla" aria-describedby="Animales table for management">
+            <thead>
+              <tr>
+                <th>Id</th>
+                <th>Nombre</th>
+                <th>Especie</th>
+                <th>Sexo</th>
+                <th>Estado</th>
+                <th>Fecha rescate</th>
+                <th>Ubicacion actual</th>
+                <th>Estado</th>
+                <th>Descripcion</th>
+                <th class="actions">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="contenedor2"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Usuarios -->
+      <section class="card">
+        <div class="card-top">
+          <div>
+            <h2>Gestión de Usuarios</h2>
+            <p>Administra los usuarios registrados.</p>
+          </div>
+          <div class="btn-group" style="margin-left:auto;">
+            <a href="{{ url_for('nuevo_usuario') }}" class="btn-accent">Nuevo Usuario</a>
+            <a href="{{ url_for('eliminar_usuario') }}" class="btn-muted">Eliminar</a>
+          </div>
+        </div>
+
+        <!-- Barra de búsqueda y flechas -->
+        <div class="search-controls">
+          <input type="text" id="searchUsuarios" placeholder="Buscar usuarios..." />
+          <div class="card-top" style="gap:0.5rem;">
+            <p style="margin:0 6px 0 0;">Mostrar</p>
+            <select name="cantidad" class="select-bonito" id="cant2" >
+              <option value="5">5</option>
+              <option value="10">10</option>
+              <option value="15">15</option>
+              <option value="20">20</option>
+              <option value="25">25</option>
+              <option value="30">30</option>
+            </select>
+          </div>
+          <button id="prevPageUsuarios" class="arrow-btn" aria-label="Página anterior">▲</button>
+          <span id="pageIndicatorUsuarios">1</span>
+          <button id="nextPageUsuarios" class="arrow-btn" aria-label="Página siguiente">▼</button>
+        </div>
+
+        <div class="card-table">
+          <table class="mi-tabla" aria-describedby="Usuarios table for management">
+            <thead>
+              <tr>
+                <th>Id</th>
+                <th>Nombre</th>
+                <th>Email</th>
+                <th>Contraseña</th>
+                <th>Teléfono</th>
+                <th>Rol</th>
+                <th class="actions">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="contenedor"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Publicaciones -->
+      <section class="card">
+        <div class="card-top">
+          <div>
+            <h2>Gestión de Publicaciones</h2>
+            <p>Visualiza y administra contenido publicado.</p>
+          </div>
+          <div class="btn-group" style="margin-left:auto;">
+            <a href="{{ url_for('nueva_publicacion') }}" class="btn-accent-2">Nueva Publicación</a>
+            <a href="{{ url_for('eliminar_publicacion') }}" class="btn-muted">Eliminar</a>
+          </div>
+        </div>
+
+        <!-- Barra de búsqueda y flechas -->
+        <div class="search-controls">
+          <input type="text" id="searchPublicaciones" placeholder="Buscar publicaciones..." />
+          <div class="card-top" style="gap:0.5rem;">
+            <p style="margin:0 6px 0 0;">Mostrar</p>
+            <select name="cantidad" class="select-bonito" id="cant3" >
+              <option value="5">5</option>
+              <option value="10">10</option>
+              <option value="15">15</option>
+              <option value="20">20</option>
+              <option value="25">25</option>
+              <option value="30">30</option>
+            </select>
+          </div>
+          <button id="prevPagePublicaciones" class="arrow-btn" aria-label="Página anterior">▲</button>
+          <span id="pageIndicatorPublicaciones">1</span>
+          <button id="nextPagePublicaciones" class="arrow-btn" aria-label="Página siguiente">▼</button>
+        </div>
+        <div class="card-table">
+          <table class="mi-tabla" aria-describedby="Publicaciones table for management">
+            <thead>
+              <tr>
+                <th>ID Reporte</th>
+                <th>Nombre del Reportante</th>
+                <th>Teléfono</th>
+                <th>Email</th>
+                <th>ID Usuario</th>
+                <th>Descripción</th>
+                <th>Ubicación Visto</th>
+                <th>Fecha del Reporte</th>
+                <th class="actions">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="contenedor3"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="admin-footer">
+      <p class="muted-text">© 2025 Refugio Animal. Todos los derechos reservados.</p>
+    </footer>
+  </div>
+
+  <!-- Edit Modal (reutilizable) -->
+  <div id="editModal" class="edit-modal hidden" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="edit-modal-backdrop" id="editModalBackdrop"></div>
+    <div class="edit-modal-panel" role="document">
+      <header class="edit-modal-header">
+        <h3 id="editModalTitle">Editar</h3>
+        <button id="editModalClose" class="btn-close" aria-label="Cerrar edición">&times;</button>
+      </header>
+
+      <form id="editForm" class="edit-form" novalidate>
+        <input type="hidden" id="edit_type" name="type" />
+        <input type="hidden" id="edit_id" name="id" />
+
+        <div id="editFields" class="edit-fields">
+          <!-- Campos se insertan dinámicamente aquí -->
+        </div>
+
+        <footer class="edit-modal-footer">
+          <button type="button" id="cancelEdit" class="btn-muted">Cancelar</button>
+          <button type="submit" id="saveEdit" class="btn-accent">Guardar</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function safeParseInt(v, fallback) {
+      const n = parseInt(v);
+      return Number.isNaN(n) ? fallback : n;
+    }
+
+    function getAmountAnimales() {
+      const el = document.getElementById("cant");
+      return el ? safeParseInt(el.value, 10) : 10;
+    }
+    function getAmountUsuarios() {
+      const el = document.getElementById("cant2");
+      return el ? safeParseInt(el.value, 10) : 10;
+    }
+    function getAmountPublicaciones() {
+      const el = document.getElementById("cant3");
+      return el ? safeParseInt(el.value, 10) : 10;
+    }
+
+    let ITEMS_PER_PAGE_ANIMALES = getAmountAnimales();
+    let ITEMS_PER_PAGE_USUARIOS = getAmountUsuarios();
+    let ITEMS_PER_PAGE_PUBLICACIONES = getAmountPublicaciones();
+
+    let animales = [], filteredAnimales = [], currentPageAnimales = 1;
+    let usuarios = [], filteredUsuarios = [], currentPageUsuarios = 1;
+    let publicaciones = [], filteredPublicaciones = [], currentPagePublicaciones = 1;
+
+    function renderAnimales() {
+      const tbody = document.getElementById('contenedor2');
+      tbody.innerHTML = '';
+      const start = (currentPageAnimales - 1) * ITEMS_PER_PAGE_ANIMALES;
+      const end = start + ITEMS_PER_PAGE_ANIMALES;
+      const pagedData = filteredAnimales.slice(start, end);
+
+      pagedData.forEach(animal => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td data-label="Id">${animal.id_animal}</td>
+          <td data-label="Nombre">${animal.nombre}</td>
+          <td data-label="Especie">${animal.especie}</td>
+          <td data-label="Sexo">${animal.sexo}</td>
+          <td data-label="Estado">${animal.estado_salud}</td>
+          <td data-label="Fecha rescate">${animal.fecha_rescate}</td>
+          <td data-label="Ubicacion actual">${animal.ubicacion_actual}</td>
+          <td data-label="Estado">${animal.estado}</td>
+          <td data-label="Descripcion">${animal.descripcion}</td>
+          <td class="actions" data-label="Acciones">
+            <a class="btn-edit" href="/editar_animal?id=${encodeURIComponent(animal.id_animal)}" title="Editar ${animal.nombre}">Editar</a>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      updatePaginationControls('Animales', currentPageAnimales, filteredAnimales.length, ITEMS_PER_PAGE_ANIMALES);
+    }
+
+    function renderUsuarios() {
+      const tbody = document.getElementById('contenedor');
+      tbody.innerHTML = '';
+      const start = (currentPageUsuarios - 1) * ITEMS_PER_PAGE_USUARIOS;
+      const end = start + ITEMS_PER_PAGE_USUARIOS;
+      const pagedData = filteredUsuarios.slice(start, end);
+
+      pagedData.forEach(user => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td data-label="Id">${user.id}</td>
+          <td data-label="Nombre">${user.nombre}</td>
+          <td data-label="Email">${user.email}</td>
+          <td data-label="Contraseña">${user.contraseña}</td>
+          <td data-label="Teléfono">${user.telefono}</td>
+          <td data-label="Rol">${user.estatus}</td>
+          <td class="actions" data-label="Acciones">
+            <a class="btn-edit" href="/editar_usuario?id=${encodeURIComponent(user.id)}" title="Editar ${user.nombre}">Editar</a>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      updatePaginationControls('Usuarios', currentPageUsuarios, filteredUsuarios.length, ITEMS_PER_PAGE_USUARIOS);
+    }
+
+    function renderPublicaciones() {
+      const tbody = document.getElementById('contenedor3');
+      tbody.innerHTML = '';
+
+      const start = (currentPagePublicaciones - 1) * ITEMS_PER_PAGE_PUBLICACIONES;
+      const end = start + ITEMS_PER_PAGE_PUBLICACIONES;
+      const pagedData = filteredPublicaciones.slice(start, end);
+
+      pagedData.forEach(reporte => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td data-label="ID Reporte">${reporte.id_reporte}</td>
+          <td data-label="Nombre del Reportante">${reporte.nombre_reportante}</td>
+          <td data-label="Teléfono">${reporte.telefono_reportante}</td>
+          <td data-label="Email">${reporte.email_reportante}</td>
+          <td data-label="ID Usuario">${reporte.id_usuario ?? '—'}</td>
+          <td data-label="Descripción">${reporte.descripcion}</td>
+          <td data-label="Ubicación Visto">${reporte.ubicacion_visto}</td>
+          <td data-label="Fecha del Reporte">${reporte.fecha_reporte}</td>
+          <td class="actions" data-label="Acciones">
+            <a class="btn-edit" href="/editar_publicacion?id=${encodeURIComponent(reporte.id_reporte)}" title="Editar reporte ${reporte.id_reporte}">Editar</a>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      updatePaginationControls(
+        'Publicaciones',
+        currentPagePublicaciones,
+        filteredPublicaciones.length,
+        ITEMS_PER_PAGE_PUBLICACIONES
+      );
+    }
+
+    function updatePaginationControls(section, currentPage, totalItems, itemsPerPage) {
+      const totalPages = Math.ceil(totalItems / itemsPerPage) || 0;
+      const prevBtn = document.getElementById(`prevPage${section}`);
+      const nextBtn = document.getElementById(`nextPage${section}`);
+      const pageIndicator = document.getElementById(`pageIndicator${section}`);
+
+      if (pageIndicator) pageIndicator.textContent = totalPages === 0 ? 0 : currentPage;
+      if (prevBtn) prevBtn.disabled = currentPage <= 1;
+      if (nextBtn) nextBtn.disabled = currentPage >= totalPages;
+    }
+
+    function filterAnimales(searchTerm) {
+      searchTerm = (searchTerm || '').toLowerCase();
+      filteredAnimales = animales.filter(a =>
+        (a.nombre || '').toLowerCase().includes(searchTerm) ||
+        (a.especie || '').toLowerCase().includes(searchTerm) ||
+        (a.estado_salud || '').toLowerCase().includes(searchTerm) ||
+        (a.ubicacion_actual || '').toLowerCase().includes(searchTerm) ||
+        (a.estado || '').toLowerCase().includes(searchTerm) ||
+        (a.descripcion || '').toLowerCase().includes(searchTerm) ||
+        (String(a.id_animal) || '').toLowerCase().includes(searchTerm)
+      );
+      currentPageAnimales = 1;
+      renderAnimales();
+    }
+
+    function filterUsuarios(searchTerm) {
+      searchTerm = (searchTerm || '').toLowerCase();
+      filteredUsuarios = usuarios.filter(u =>
+        (u.nombre || '').toLowerCase().includes(searchTerm) ||
+        (u.email || '').toLowerCase().includes(searchTerm) ||
+        (u.telefono || '').toLowerCase().includes(searchTerm) ||
+        (u.estatus || '').toLowerCase().includes(searchTerm) ||
+        (String(u.id || u.id_usuario) || '').toLowerCase().includes(searchTerm)
+      );
+      currentPageUsuarios = 1;
+      renderUsuarios();
+    }
+
+    function filterPublicaciones(searchTerm) {
+      searchTerm = (searchTerm || '').toLowerCase();
+      filteredPublicaciones = publicaciones.filter(p =>
+        (String(p.id_reporte) || '').toLowerCase().includes(searchTerm) ||
+        (p.nombre_reportante || '').toLowerCase().includes(searchTerm) ||
+        (p.telefono_reportante || '').toLowerCase().includes(searchTerm) ||
+        (p.email_reportante || '').toLowerCase().includes(searchTerm) ||
+        (String(p.id_usuario) || '').toLowerCase().includes(searchTerm) ||
+        (p.descripcion || '').toLowerCase().includes(searchTerm) ||
+        (p.ubicacion_visto || '').toLowerCase().includes(searchTerm) ||
+        (p.fecha_reporte || '').toLowerCase().includes(searchTerm)
+      );
+
+      currentPagePublicaciones = 1;
+      renderPublicaciones();
+    }
+
+    // Carga inicial
+    async function reloadAllData() {
+      try {
+        const resUsers = await fetch('/api/usuarios_ver');
+        if (resUsers.ok) { usuarios = await resUsers.json(); filteredUsuarios = usuarios; renderUsuarios(); }
+      } catch(e){ usuarios = []; filteredUsuarios = []; renderUsuarios(); }
+
+      try {
+        const resAnim = await fetch('/api/animales_ver');
+        if (resAnim.ok) { animales = await resAnim.json(); filteredAnimales = animales; renderAnimales(); }
+      } catch(e){ animales = []; filteredAnimales = []; renderAnimales(); }
+
+      try {
+        const resPub = await fetch('/api/rescates_ver');
+        if (resPub.ok) { publicaciones = await resPub.json(); filteredPublicaciones = publicaciones; renderPublicaciones(); }
+      } catch(e){ publicaciones = []; filteredPublicaciones = []; renderPublicaciones(); }
+    }
+
+    reloadAllData();
+
+    document.getElementById('searchUsuarios')?.addEventListener('input', e => filterUsuarios(e.target.value));
+    document.getElementById('searchAnimales')?.addEventListener('input', e => filterAnimales(e.target.value));
+    document.getElementById('searchPublicaciones')?.addEventListener('input', e => filterPublicaciones(e.target.value));
+
+    document.getElementById('cant')?.addEventListener('change', () => {
+      ITEMS_PER_PAGE_ANIMALES = getAmountAnimales(); currentPageAnimales = 1; renderAnimales();
+    });
+    document.getElementById('cant2')?.addEventListener('change', () => {
+      ITEMS_PER_PAGE_USUARIOS = getAmountUsuarios(); currentPageUsuarios = 1; renderUsuarios();
+    });
+    document.getElementById('cant3')?.addEventListener('change', () => {
+      ITEMS_PER_PAGE_PUBLICACIONES = getAmountPublicaciones(); currentPagePublicaciones = 1; renderPublicaciones();
+    });
+
+    document.getElementById('prevPageAnimales')?.addEventListener('click', () => {
+      if (currentPageAnimales > 1) { currentPageAnimales--; renderAnimales(); }
+    });
+    document.getElementById('nextPageAnimales')?.addEventListener('click', () => {
+      const totalPages = Math.ceil(filteredAnimales.length / ITEMS_PER_PAGE_ANIMALES);
+      if (currentPageAnimales < totalPages) { currentPageAnimales++; renderAnimales(); }
+    });
+
+    document.getElementById('prevPageUsuarios')?.addEventListener('click', () => {
+      if (currentPageUsuarios > 1) { currentPageUsuarios--; renderUsuarios(); }
+    });
+    document.getElementById('nextPageUsuarios')?.addEventListener('click', () => {
+      const totalPages = Math.ceil(filteredUsuarios.length / ITEMS_PER_PAGE_USUARIOS);
+      if (currentPageUsuarios < totalPages) { currentPageUsuarios++; renderUsuarios(); }
+    });
+
+    document.getElementById('prevPagePublicaciones')?.addEventListener('click', () => {
+      if (currentPagePublicaciones > 1) { currentPagePublicaciones--; renderPublicaciones(); }
+    });
+    document.getElementById('nextPagePublicaciones')?.addEventListener('click', () => {
+      const totalPages = Math.ceil(filteredPublicaciones.length / ITEMS_PER_PAGE_PUBLICACIONES);
+      if (currentPagePublicaciones < totalPages) { currentPagePublicaciones++; renderPublicaciones(); }
+    });
+
+    /* ---------- Modal: abrir, rellenar, guardar (usa FormData POST para rutas /actualizar-*) ---------- */
+    const editModal = document.getElementById('editModal');
+    const editModalBackdrop = document.getElementById('editModalBackdrop');
+    const editModalClose = document.getElementById('editModalClose');
+    const editForm = document.getElementById('editForm');
+    const editFields = document.getElementById('editFields');
+    const editTypeInput = document.getElementById('edit_type');
+    const editIdInput = document.getElementById('edit_id');
+    const cancelEdit = document.getElementById('cancelEdit');
+
+    function openEditModal(type, record) {
+      editTypeInput.value = type;
+      editIdInput.value = record.id ?? record.id_animal ?? record.id_reporte ?? record.id_usuario ?? record.id;
+      editFields.innerHTML = '';
+
+      let fields = [];
+      if (type === 'animales') {
+        fields = [
+          {label:'Nombre', name:'nombre', value: record.nombre || '', type:'text'},
+          {label:'Especie', name:'especie', value: record.especie || '', type:'text'},
+          {label:'Sexo', name:'sexo', value: record.sexo || '', type:'select', options:['Macho','Hembra']},
+          {label:'Estado salud', name:'estado_salud', value: record.estado_salud || '', type:'text'},
+          {label:'Fecha rescate', name:'fecha_rescate', value: record.fecha_rescate || '', type:'date'},
+          {label:'Ubicación actual', name:'ubicacion_actual', value: record.ubicacion_actual || '', type:'text'},
+          {label:'Estado', name:'estado', value: record.estado || '', type:'select', options:['En adopción','Adoptado','Resguardado','Perdido']},
+          {label:'Descripción', name:'descripcion', value: record.descripcion || '', type:'textarea'}
+        ];
+      } else if (type === 'usuarios') {
+        fields = [
+          {label:'Nombre', name:'nombre', value: record.nombre || '', type:'text'},
+          {label:'Email', name:'email', value: record.email || '', type:'email'},
+          {label:'Contraseña', name:'contrasena', value: record.contraseña || record.contrasena || '', type:'text'},
+          {label:'Teléfono', name:'telefono', value: record.telefono || '', type:'text'},
+          {label:'Rol / Estatus', name:'estatus', value: record.estatus || record.rol || '', type:'text'}
+        ];
+      } else {
+        fields = [
+          {label:'Nombre reportante', name:'nombre_reportante', value: record.nombre_reportante || '', type:'text'},
+          {label:'Teléfono reportante', name:'telefono_reportante', value: record.telefono_reportante || '', type:'text'},
+          {label:'Email reportante', name:'email_reportante', value: record.email_reportante || '', type:'email'},
+          {label:'ID Usuario', name:'id_usuario', value: record.id_usuario ?? '', type:'text'},
+          {label:'Ubicación visto', name:'ubicacion_visto', value: record.ubicacion_visto || '', type:'text'},
+          {label:'Fecha reporte', name:'fecha_reporte', value: record.fecha_reporte || '', type:'date'},
+          {label:'Descripción', name:'descripcion', value: record.descripcion || '', type:'textarea'}
+        ];
+      }
+
+      fields.forEach(f => {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'field';
+        const label = document.createElement('label');
+        label.setAttribute('for', 'edit_' + f.name);
+        label.textContent = f.label;
+        wrapper.appendChild(label);
+
+        let input;
+        if (f.type === 'textarea') {
+          input = document.createElement('textarea');
+          input.rows = 4;
+          input.value = f.value;
+        } else if (f.type === 'select') {
+          input = document.createElement('select');
+          (f.options || []).forEach(opt => {
+            const o = document.createElement('option');
+            o.value = opt;
+            o.textContent = opt;
+            if (String(opt) === String(f.value)) o.selected = true;
+            input.appendChild(o);
+          });
+        } else {
+          input = document.createElement('input');
+          input.type = f.type === 'date' ? 'date' : (f.type || 'text');
+          input.value = f.value;
+        }
+
+        input.id = 'edit_' + f.name;
+        input.name = f.name;
+        input.required = false;
+        wrapper.appendChild(input);
+        editFields.appendChild(wrapper);
+      });
+
+      editModal.classList.remove('hidden');
+      const firstInput = editFields.querySelector('input, textarea, select');
+      if (firstInput) firstInput.focus();
+    }
+
+    function closeEditModal() {
+      editModal.classList.add('hidden');
+      editFields.innerHTML = '';
+    }
+
+    editModalClose.addEventListener('click', closeEditModal);
+    editModalBackdrop.addEventListener('click', closeEditModal);
+    cancelEdit.addEventListener('click', closeEditModal);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !editModal.classList.contains('hidden')) closeEditModal(); });
+
+    document.addEventListener('click', function(e) {
+      const a = e.target.closest && e.target.closest('.btn-edit');
+      if (!a) return;
+      e.preventDefault();
+
+      const href = a.getAttribute('href') || '';
+      const params = new URLSearchParams(href.split('?')[1] || '');
+      const id = params.get('id') || params.get('Id') || params.get('ID') || params.get('id_reporte');
+
+      if (href.includes('/editar_animal')) {
+        const record = animales.find(x => String(x.id_animal) === String(id));
+        if (record) openEditModal('animales', record);
+        else fetchAndOpen('animales', id);
+      } else if (href.includes('/editar_usuario')) {
+        const record = usuarios.find(x => String(x.id || x.id_usuario) === String(id));
+        if (record) openEditModal('usuarios', record);
+        else fetchAndOpen('usuarios', id);
+      } else if (href.includes('/editar_publicacion')) {
+        const record = publicaciones.find(x => String(x.id_reporte) === String(id));
+        if (record) openEditModal('publicaciones', record);
+        else fetchAndOpen('publicaciones', id);
+      } else {
+        fetchAndOpen('animales', id);
+      }
+    });
+
+    function fetchAndOpen(type, id) {
+      if (!id) return alert('ID no encontrado');
+      const urlMap = {
+        animales: `/api/animales/${encodeURIComponent(id)}`,
+        usuarios: `/api/usuarios/${encodeURIComponent(id)}`,
+        publicaciones: `/api/rescates/${encodeURIComponent(id)}`
+      };
+      const url = urlMap[type];
+      if (!url) return alert('Tipo desconocido');
+      fetch(url)
+        .then(r => { if (!r.ok) throw new Error('Error al obtener registro'); return r.json(); })
+        .then(data => openEditModal(type, data))
+        .catch(err => { console.error(err); alert('No se pudo cargar el registro'); });
+    }
+
+    // submit: enviar FormData a /actualizar-animal (POST) y rutas equivalentes
+    editForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const type = editTypeInput.value;
+      const id = editIdInput.value;
+
+      const formData = new FormData();
+      formData.append('id', id);
+      Array.from(editFields.querySelectorAll('input, textarea, select')).forEach(inp => {
+        if (inp.name && inp.name !== 'id') formData.append(inp.name, inp.value);
+      });
+
+      const endpointMap = {
+        animales: '/actualizar-animal',
+        usuarios: '/actualizar-usuario',
+        publicaciones: '/actualizar-publicacion'
+      };
+      const url = endpointMap[type] || '/actualizar-animal';
+
+      fetch(url, {
+        method: 'POST',
+        body: formData,
+        credentials: 'same-origin'
+      })
+      .then(async res => {
+        if (res.redirected) {
+          closeEditModal();
+          await reloadAllData();
+          return;
+        }
+        const ct = res.headers.get('content-type') || '';
+        if (ct.includes('application/json')) {
+          const data = await res.json();
+          applyServerUpdate(type, id, data);
+          closeEditModal();
+          return;
+        }
+        if (res.ok) {
+          closeEditModal();
+          await reloadAllData();
+          return;
+        }
+        const txt = await res.text();
+        throw new Error(txt || 'Error al guardar');
+      })
+      .catch(err => {
+        console.error('Error guardar:', err);
+        alert('No se pudo guardar: ' + (err.message || err));
+        if (type === 'animales') { filteredAnimales = animales; renderAnimales(); }
+        if (type === 'usuarios') { filteredUsuarios = usuarios; renderUsuarios(); }
+        if (type === 'publicaciones') { filteredPublicaciones = publicaciones; renderPublicaciones(); }
+      });
+    });
+
+    function applyServerUpdate(type, id, data) {
+      let arr, key;
+      if (type === 'animales') { arr = animales; key = 'id_animal'; }
+      if (type === 'usuarios') { arr = usuarios; key = 'id' in (usuarios[0]||{}) ? 'id' : 'id_usuario'; }
+      if (type === 'publicaciones') { arr = publicaciones; key = 'id_reporte'; }
+      if (!arr) return;
+      const idx = arr.findIndex(x => String(x[key]) === String(id));
+      if (idx >= 0) {
+        arr[idx] = Object.assign({}, arr[idx], data);
+        if (type === 'animales') { filteredAnimales = animales; renderAnimales(); }
+        if (type === 'usuarios') { filteredUsuarios = usuarios; renderUsuarios(); }
+        if (type === 'publicaciones') { filteredPublicaciones = publicaciones; renderPublicaciones(); }
+      } else {
+        reloadAllData();
+      }
+    }
+  </script>
+
+</body>
+</html>

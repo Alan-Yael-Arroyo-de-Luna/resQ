@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Eliminar Animal</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/editoradmin.css') }}">
+  <link rel="icon" href="{{ url_for('static', filename='images/logo.png') }}" type="image/png">
+</head>
+<body>
+  <div class="form-container">
+    <h2>Eliminar Animal</h2>
+    <form id="form-busqueda" method="POST" action="borrar-animal">
+      <label for="id">ID del Animal:</label>
+      <input type="text" id="id" name="id" required>
+      <button type="submit" class="btn-delete">Buscar</button>
+    </form>
+    <div id="contenedour"></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Editar Animal</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/editoradmin.css') }}">
+  <link rel="icon" href="{{ url_for('static', filename='images/logo.png') }}" type="image/png">
+</head>
+<body>
+  <div class="form-container">
+    <h2>Editar Animal</h2>
+    <div class="bsucar">
+      <input type="text" id="id" name="id" required>
+      <input type="button" id="buscare" name="buscar">
+    </div>
+
+    <form method="POST" action="/actualizar-animal">
+      <label for="id">ID del Animal:</label>
+      <input type="text" id="id" name="id" required>
+
+      <label for="nombre">Nombre:</label>
+      <input type="text" id="nombre" name="nombre">
+
+      <label for="especie">Especie:</label>
+      <input type="text" id="especie" name="especie">
+
+      <label for="sexo">Sexo:</label>
+      <select id="sexo" name="sexo">
+        <option value="">--No cambiar--</option>
+        <option value="Macho">Macho</option>
+        <option value="Hembra">Hembra</option>
+      </select>
+
+      <label for="estado_salud">Estado de Salud:</label>
+      <select id="estado_salud" name="estado_salud">
+        <option value="">--No cambiar--</option>
+        <option value="Bueno">Bueno</option>
+        <option value="Regular">Regular</option>
+        <option value="Grave">Grave</option>
+      </select>
+
+      <label for="fecha_rescate">Fecha de Rescate:</label>
+      <input type="date" id="fecha_rescate" name="fecha_rescate">
+
+      <label for="ubicacion_actual">Ubicación Actual:</label>
+      <input type="text" id="ubicacion_actual" name="ubicacion_actual">
+
+      <label for="estado">Estado:</label>
+      <select id="estado" name="estado">
+        <option value="">--No cambiar--</option>
+        <option value="Activo">Activo</option>
+        <option value="Rescatado">Rescatado</option>
+        <option value="Adoptado">Adoptado</option>
+        <option value="Fallecido">Fallecido</option>
+      </select>
+
+      <label for="descripcion">Descripción:</label>
+      <textarea id="descripcion" name="descripcion" rows="5"></textarea>
+
+      <button type="submit" class="btn-edit">Actualizar</button>
+    </form>
+  </div>
+</body>
+</html>

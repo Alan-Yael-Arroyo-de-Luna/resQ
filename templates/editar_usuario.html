@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Editar Usuario</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/editoradmin.css') }}">
+  <link rel="icon" href="{{ url_for('static', filename='images/logo.png') }}" type="image/png">
+</head>
+<body>
+  <div class="form-container">
+    <h2>Editar Usuario</h2>
+    <form method="POST" action="/actualizar-usuario">
+      <label for="id">ID del Usuario:</label>
+      <input type="text" id="id" name="id" required>
+      <label for="nombre">Nuevo Nombre:</label>
+      <input type="text" id="nombre" name="nombre">
+
+      <label for="correo">Nuevo Correo:</label>
+      <input type="email" id="correo" name="correo">
+
+      <label for="Contraseña">Contraseña:</label>
+      <input type="password" id="Contraseña" name="Contraseña" >
+
+      <label for="Telefono">Telefono:</label>
+      <input type="text" id="Telefono" name="Telefono" >
+
+      <label for="rol">Nuevo Rol:</label>
+      <input type="text" id="rol" name="rol">
+
+      <button type="submit" class="btn-edit">Actualizar</button>
+    </form>
+  </div>
+</body>
+</html>

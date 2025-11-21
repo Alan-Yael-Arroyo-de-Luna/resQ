@@ -1,0 +1,118 @@
+/* body: no quitar scroll global; solo bloquear scroll cuando modal esté abierto si se desea */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  padding: 0;
+  background: url("https://images.unsplash.com/photo-1555685812-4b943f1cb0eb") center/cover no-repeat;
+  color: #222;
+  min-height: 100vh;
+  /* no overflow: hidden aquí */
+}
+
+/* opcional: clase que se añade cuando el modal está abierto para evitar background scroll */
+body.modal-open {
+  overflow: hidden;
+}
+
+/* Fondo visible detrás */
+.background-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+  padding: 20px;
+  backdrop-filter: blur(1px);
+}
+
+.btn-abrir {
+  background-color: #ff6b6b;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 18px;
+}
+
+/* --- modal --- */
+.modal {
+  display: none; /* se muestra con style.display = 'flex' */
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: rgba(0,0,0,0.45);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  overflow: auto; /* permite scroll en modal para pantallas pequeñas */
+}
+
+/* contenido con máximo alto y scroll interno */
+.modal-content {
+  background-color: #fff;
+  width: 100%;
+  max-width: 540px;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 6px 30px rgba(0,0,0,0.25);
+  position: relative;
+  max-height: 90vh;         /* importante: limita alto */
+  overflow-y: auto;         /* permite scroll dentro del modal si el contenido es grande */
+}
+
+/* cerrar */
+.cerrar {
+  position: absolute;
+  right: 12px;
+  top: 8px;
+  font-size: 26px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #666;
+}
+.cerrar:hover { color: #e63946; }
+
+/* formulario */
+.formulario {
+  display: flex;
+  flex-direction: column;
+}
+.formulario label { margin-top: 12px; font-weight: 600; }
+.formulario input,
+.formulario select,
+.formulario textarea {
+  margin-top: 6px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+.formulario textarea { resize: vertical; min-height: 80px; }
+
+.btn-guardar {
+  margin-top: 18px;
+  background-color: #ff6b6b;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+.btn-guardar:hover { background-color: #e63946; }
+
+/* estilos responsivos: campo horizontal en pantallas anchas (opcional) */
+@media (min-width: 900px) {
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  /* si quieres agrupar algunos campos en 2 columnas, crea contenedores .form-grid en el HTML */
+}
+  

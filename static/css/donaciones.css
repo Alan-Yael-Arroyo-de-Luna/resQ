@@ -1,0 +1,117 @@
+:root {
+  --bg: #f6f7fb;
+  --card: #ffffff;
+  --accent: #ff6b6b;
+  --accent-hover: #e65a5a;
+  --accent-2: #4a90e2;
+  --muted: #000000;
+  --text-base: #102a43;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-image: url("../images/fondo-donacion.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: var(--text-base);
+}
+
+/* Contenedor principal */
+.donaciones-contenido {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 100px 1rem 2rem 1rem; /* espacio debajo del navbar */
+}
+
+/* Encabezado */
+.donaciones-intro {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.donaciones-intro h1 {
+  font-size: 2.5rem;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.donaciones-intro p {
+  font-size: 1.2rem;
+  color: white;
+}
+
+/* Tarjetas */
+.donaciones-card {
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 10px;
+  padding: 2rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  margin-bottom: 2rem;
+}
+
+.donaciones-card h2 {
+  margin-top: 0;
+  color: var(--accent-2);
+}
+
+.donaciones-card p {
+  color: var(--muted);
+}
+
+/* Formulario */
+.donaciones-formulario label {
+  display: block;
+  margin: 1rem 0 0.5rem;
+  font-weight: bold;
+}
+
+.donaciones-formulario input,
+.donaciones-formulario select {
+  width: 100%;
+  padding: 0.7rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+#custom-amount-container {
+  margin-top: 1rem;
+}
+
+.btn-donar {
+  background-color: var(--accent);
+  color: white;
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 1.1rem;
+  margin-top: 1.5rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn-donar:hover {
+  background-color: var(--accent-hover);
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+footer a {
+  color: var(--accent-2);
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}

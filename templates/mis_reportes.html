@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>📋 Mis reportes</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/rescate.css') }}">
+  <link rel="icon" href="{{ url_for('static', filename='images/logo.png') }}" type="image/png">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+
+<body>
+  {% include 'complements/navbar.html' %}
+  <h1>📋 Mis reportes</h1>
+
+  <div class="feed-rescate" id="contenedor-rescates"></div>
+
+  <!-- 🪟 MODAL DE CONFIRMACIÓN -->
+  <div id="modalConfirm" class="modal-rescate">
+    <div class="modal-content-rescate">
+      <h3>¿Seguro que deseas eliminar este reporte?</h3>
+      <div class="botones-confirmacion">
+        <button id="btnAceptar" class="btn-rojo">Aceptar</button>
+        <button id="btnCancelar" class="btn-gris">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🪟 MODAL DE EDICIÓN -->
+  <div id="modalEditar" class="modal-rescate">
+    <div class="modal-content-rescate">
+      <button class="cerrar" id="cerrarEditar">&times;</button>
+      <h2>✏️ Editar reporte</h2>
+      <form id="formEditar" enctype="multipart/form-data">
+        <input type="hidden" id="editarId" name="id_reporte">
+
+        <label>Ubicación donde se vio:</label>
+        <input type="text" id="editarUbicacion" name="ubicacion_visto" required>
+
+        <label>Descripción:</label>
+        <textarea id="editarDescripcion" name="descripcion" rows="3" required></textarea>
+
+        <label>Nueva foto (opcional):</label>
+        <input type="file" id="editarFoto" name="foto_animal" accept="image/*">
+
+        <div class="botones-confirmacion">
+          <button type="submit" class="btn-azul">Guardar cambios</button>
+          <button type="button" id="cancelarEditar" class="btn-gris">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    let idAEliminar = null;
+    let reportesGlobal = [];
+
+    // 🔹 Cargar mis reportes
+    fetch('/api/mis_reportes')
+      .then(res => res.json())
+      .then(reportes => {
+        reportesGlobal = reportes;
+        renderizarReportes(reportes);
+      });
+
+    // 🔹 Renderizar reportes
+    function renderizarReportes(reportes) {
+      const contenedor = document.getElementById('contenedor-rescates');
+      contenedor.innerHTML = '';
+
+      reportes.forEach(rep => {
+        const div = document.createElement('div');
+        div.className = 'post-rescate';
+        const imgSrc = rep.foto_blob || 'https://via.placeholder.com/600x400?text=Sin+Foto';
+
+        div.innerHTML = `
+          <div class="post-header">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" class="avatar">
+            <div class="post-info">
+              <h3>${rep.nombre_reportante}</h3>
+              <p class="fecha">${new Date(rep.fecha_reporte).toLocaleString()}</p>
+            </div>
+          </div>
+          <div class="post-body">
+            <p><strong>📍 ${rep.ubicacion_visto}</strong></p>
+            <p>${rep.descripcion}</p>
+            <img src="${imgSrc}" alt="Animal reportado">
+          </div>
+          <div class="post-footer">
+            <button class="btn-barra" onclick="abrirModalEditar(${rep.id_reporte})">✏️ Editar</button>
+            <button class="btn-barra" style="background-color:#ff6b6b" onclick="confirmarEliminar(${rep.id_reporte})">🗑️ Eliminar</button>
+          </div>
+        `;
+        contenedor.appendChild(div);
+      });
+    }
+
+    // 🧨 MODAL DE CONFIRMACIÓN (Eliminar)
+    const modalConfirm = document.getElementById('modalConfirm');
+    const btnAceptar = document.getElementById('btnAceptar');
+    const btnCancelar = document.getElementById('btnCancelar');
+
+    function confirmarEliminar(id) {
+      idAEliminar = id;
+      modalConfirm.style.display = 'flex';
+    }
+
+    btnCancelar.addEventListener('click', () => {
+      modalConfirm.style.display = 'none';
+      idAEliminar = null;
+    });
+
+    btnAceptar.addEventListener('click', () => {
+      if (!idAEliminar) return;
+      fetch(`/eliminar_reporte/${idAEliminar}`, { method: 'POST' })
+        .then(res => res.json())
+        .then(r => {
+          if (r.ok) {
+            modalConfirm.style.display = 'none';
+            location.reload();
+          } else {
+            alert('Error al eliminar el reporte.');
+          }
+        });
+    });
+
+    // 🟦 MODAL DE EDICIÓN
+    const modalEditar = document.getElementById("modalEditar");
+    const formEditar = document.getElementById("formEditar");
+    const cerrarEditar = document.getElementById("cerrarEditar");
+    const cancelarEditar = document.getElementById("cancelarEditar");
+
+    function abrirModalEditar(id) {
+      const rep = reportesGlobal.find(r => r.id_reporte === id);
+      if (!rep) return;
+
+      document.getElementById("editarId").value = rep.id_reporte;
+      document.getElementById("editarUbicacion").value = rep.ubicacion_visto;
+      document.getElementById("editarDescripcion").value = rep.descripcion;
+
+      modalEditar.style.display = "flex";
+    }
+
+    function cerrarModalEditar() {
+      modalEditar.style.display = "none";
+      formEditar.reset();
+    }
+
+    cerrarEditar.addEventListener("click", cerrarModalEditar);
+    cancelarEditar.addEventListener("click", cerrarModalEditar);
+
+    // 📝 Enviar edición
+    formEditar.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const resp = await fetch("/editar_reporte", {
+        method: "POST",
+        body: formData
+      });
+      const data = await resp.json();
+      if (data.ok) {
+        alert("✅ Reporte editado correctamente");
+        location.reload();
+      } else {
+        alert("❌ Error al editar el reporte");
+      }
+    });
+  </script>
+</body>
+</html>
+

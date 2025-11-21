@@ -1,0 +1,22 @@
+<div class="navbar">
+  <div class="nav-left">
+    <img src="{{ url_for('static', filename='images/logo.png') }}" alt="ResQ">
+    <a href="{{ url_for('index') }}" class="nav-link">Inicio</a>
+    <a href="{{ url_for('ver_animales') }}" class="nav-link">Adoptar</a>
+    <a href="{{ url_for('donaciones') }}" class="nav-link">Donar</a>
+    <a href="{{ url_for('rescate') }}" class="nav-link">Rescate</a>
+  </div>
+
+  <div class="nav-right">
+    <span class="user-info">{{ session.get('nombre', 'Usuario') }}</span>
+    {% if session.get('usuario') %}
+      <form action="{{ url_for('Cerrar_sesion') }}">
+        <button type="submit" class="btn-logout">Cerrar sesión</button>
+      </form>
+    {% else %}
+      <form action="{{ url_for('login_r') }}">
+        <button type="submit" class="btn-login">Iniciar sesión</button>
+      </form>
+    {% endif %}
+  </div>
+</div>

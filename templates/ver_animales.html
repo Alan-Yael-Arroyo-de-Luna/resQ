@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Animales en rescate</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/ver_animales.css') }}">
+  <link rel="icon" href="{{ url_for('static', filename='images/logo.png') }}" type="image/png">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+
+<body>
+  {% include 'complements/navbar.html' %}
+  <h1>🐾 Animales en rescate</h1>
+  <div class="centrarBarra">
+    <input type="text" id="searchAnimales" placeholder="Buscar animales..." class="buscarAnimales">
+  </div>
+  <div class="grid" id="contenedor-animales"></div>
+  <form method="POST" action="limitar_usuario">
+    <button id="abrirFormulario" class="btn-flotante">Registrar nuevo animal</button>
+  </form>
+  {% include 'complements/notificacion.html' %}
+  <div id="modalFormulario" class="modal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true">
+      <button class="cerrar" aria-label="Cerrar">&times;</button>
+      
+      <div class="modal-header">
+        <img src="static/images/logo.png" alt="Logo ResQ">
+        <h2>Registrar Animal</h2>
+      </div>
+
+      <form action="/guardar" method="POST" enctype="multipart/form-data" class="formulario">
+        <label for="nombre">Nombre:</label>
+        <input id="nombre" name="nombre" type="text" required>
+
+        <label for="especie">Especie:</label>
+        <input id="especie" name="especie" type="text" required>
+
+        <label for="sexo">Sexo:</label>
+        <select id="sexo" name="sexo" required>
+          <option value="Macho">Macho</option>
+          <option value="Hembra">Hembra</option>
+        </select>
+
+        <label for="estado_salud">Estado de salud:</label>
+        <input id="estado_salud" name="estado_salud" type="text">
+
+        <label for="fecha_rescate">Fecha de rescate:</label>
+        <input id="fecha_rescate" name="fecha_rescate" type="date">
+
+        <label for="ubicacion_actual">Ubicación actual:</label>
+        <input id="ubicacion_actual" name="ubicacion_actual" type="text">
+
+        <label for="estado">Estado:</label>
+        <select id="estado" name="estado">
+          <option value="En adopcion">En adopción</option>
+          <option value="Adoptado">Adoptado</option>
+          <option value="En tratamiento">En tratamiento</option>
+        </select>
+
+        <label for="foto">Foto del animal:</label>
+        <input id="foto" name="foto" type="file" accept="image/*">
+
+        <label for="descripcion">Descripción:</label>
+        <textarea id="descripcion" name="descripcion" rows="3"></textarea>
+
+        <button type="submit" class="btn-guardar">Guardar</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    let animales = [];
+
+    fetch('/api/animales')
+      .then(res => res.json())
+      .then(data => {
+        animales = data;
+        renderizarAnimales(animales);
+      });
+
+    function renderizarAnimales(animales) {
+      const contenedor = document.getElementById('contenedor-animales');
+      contenedor.innerHTML = '';
+      animales.forEach(animal => {
+        const div = document.createElement('div');
+
+        let imgSrc = 'https://via.placeholder.com/300x180?text=Sin+Foto';
+        if (animal.foto_blob) imgSrc = animal.foto_blob;
+
+        const sexoClase = animal.sexo === 'Macho' ? 'macho' : 'hembra';
+        div.className = `card ${sexoClase}`;
+
+        div.innerHTML = `
+          <div class="card-content">
+            <img src="${imgSrc}" alt="Foto de ${animal.nombre}" class="img-animal">
+            <h3>${animal.nombre}</h3>
+          </div>
+          <div class="card-details">
+            <p><strong>Especie:</strong> ${animal.especie}</p>
+            <p><strong>Sexo:</strong> ${animal.sexo}</p>
+            <p><strong>Salud:</strong> ${animal.estado_salud}</p>
+            <p><strong>Estado:</strong> ${animal.estado}</p>
+            <p>${animal.descripcion}</p>
+            <a href="/adoptar/${animal.id_animal}" class="btn-adoptar">Adóptame</a>
+          </div>
+        `;
+        contenedor.appendChild(div);
+      });
+    }
+
+    document.getElementById('searchAnimales').addEventListener('input', e => {
+      const term = e.target.value.toLowerCase();
+      const filtrados = animales.filter(a =>
+        a.nombre.toLowerCase().includes(term) ||
+        a.especie.toLowerCase().includes(term) ||
+        a.sexo.toLowerCase().includes(term) ||
+        a.estado_salud.toLowerCase().includes(term) ||
+        a.estado.toLowerCase().includes(term) ||
+        a.descripcion.toLowerCase().includes(term)
+      );
+      renderizarAnimales(filtrados);
+    });
+
+
+    // --- Control modal ---
+    const modal = document.getElementById('modalFormulario');
+    const abrirBtn = document.getElementById('abrirFormulario');
+    const cerrarBtn = document.querySelector('.cerrar');
+
+    abrirBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      modal.style.display = 'flex';
+      modal.setAttribute('aria-hidden', 'false');
+    });
+
+    cerrarBtn.addEventListener('click', () => {
+      modal.style.display = 'none';
+      modal.setAttribute('aria-hidden', 'true');
+    });
+
+    window.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.style.display = 'none';
+        modal.setAttribute('aria-hidden', 'true');
+      }
+    });
+  </script>
+</body>
+</html>
+
+

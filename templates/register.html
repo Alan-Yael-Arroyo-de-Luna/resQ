@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario de Registro con Flask y MySQL</title>
+    <link rel="icon" href="{{ url_for('static', filename='images/logo.png') }}" type="image/png">
+</head>
+<body>
+    <div class="logo">
+        <a href="/index">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo">
+        </a>
+    </div>
+    <div class="container">
+        <div class="acomodo">
+            <h1>Registrarse</h1>
+            <form action="/registrarse" method="POST">
+                <input type="text" name="nombre" placeholder="Nombre" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <input type="password" name="contraseña" placeholder="Contraseña" required>
+                <input type="password" name="confirmar_contraseña" placeholder="Confirmar Contraseña" required>
+                <input type="text" name="telefono" placeholder="Teléfono" required>
+                <button type="submit">Guardar</button>
+            </form>
+
+            <p>¿Ya tienes cuenta?</p>
+            <form action="/login" method="GET">
+                <button type="submit">Ir a Inicio de Sesión</button>
+            </form>
+            {% if mensaje %}
+                <div class="mensaje-error">{{ mensaje }}</div>
+            {% endif %}
+        </div>
+    </div>   
+</body>
+</html>

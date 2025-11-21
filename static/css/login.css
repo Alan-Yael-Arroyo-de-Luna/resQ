@@ -1,0 +1,108 @@
+:root {
+    --bg: #f6f7fb;
+    --card: #ffffff;
+    --accent: #ff6b6b;
+    --accent-2: #4a90e2;
+    --muted: #64748b;
+    --text-base: #102a43;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: var(--bg); 
+    background-image: url('../images/imagen-ciervo.jpg');
+    background-size: cover;     
+    background-position: center;  
+    background-repeat: no-repeat; 
+    color: var(--text-base);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+.mensaje-error {
+    background-color: #ffe0e0;
+    color: #b00020;
+    border: 1px solid #ff6b6b;
+    padding: 0.75rem;
+    border-radius: 5px;
+    margin-bottom: 1rem;
+    text-align: center;
+    font-weight: bold;
+}
+.logo {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 1100;
+}
+
+.logo img {
+    height: 40px;
+    width: auto;
+    border-radius: 8px;
+}
+
+.container {
+    background-color: var(--card);
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: var(--accent-2);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+input {
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--muted);
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+button {
+    padding: 0.75rem;
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #e85c5c;
+}
+
+.link-button {
+    background-color: var(--accent-2);
+    margin-top: 0.5rem;
+}
+
+.link-button:hover {
+    background-color: #3a7bd5;
+}
+
+p {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+.acomodo{
+    margin-top: 2rem;
+    align-content: center;
+}

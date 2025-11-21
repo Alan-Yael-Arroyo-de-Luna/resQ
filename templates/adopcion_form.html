@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Adopta un Animal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/adopcion_form.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='images/logo.png') }}" type="image/png">
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Formulario de Adopción</h2>
+    <form action="/adoptar" method="POST">
+        <label for="nombre">Escribe tu nombre completo:</label>
+        <input type="text" id="nombre" name="nombre" required>
+
+        <label for="direccion">Escribe tu dirección:</label>
+        <input type="text" id="direccion" name="direccion" required>
+
+        <label for="telefono-casa">Teléfono de casa:</label>
+        <input type="tel" id="telefono-casa" name="telefono-casa" required>
+
+        <label for="telefono-personal">Teléfono personal:</label>
+        <input type="tel" id="telefono-personal" name="telefono-personal" required>
+
+        <label for="ingresos">Ingresos:</label>
+        <input type="text" id="ingresos" name="ingresos" required>
+
+        <label for="mensaje">Escribe tu motivo de adopción:</label>
+        <textarea id="mensaje" name="mensaje" rows="4"></textarea>
+
+        <label for="INE">Sube una foto de tu INE:</label>
+        <input type="file" id="INE" name="INE" accept="application/pdf" required>
+
+        <button type="submit">Enviar Solicitud</button>
+    </form>
+</div>
+
+</body>
+</html>

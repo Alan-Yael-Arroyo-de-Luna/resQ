@@ -1,0 +1,551 @@
+/* 🎨 VARIABLES DE COLOR */
+:root {
+  --bg: #ffffff;
+  --card: #ffffff;
+  --accent: #ff0202;
+  --accent-hover: #030000;
+  --muted: #555;
+  --text: #222;
+  --border: #ffffff;
+}
+
+/* 🌎 BASE */
+body {
+
+  background-image: url("../images/fondo_rescate.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed; /* opcional: hace que el fondo no se mueva al hacer scroll */    
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg);
+  margin: 0;
+  padding: 0;
+  color: var(--text-base);
+}
+
+
+
+h1 {
+  text-align: center;
+  color:v(--accent);
+  font-weight: 800;
+  margin: 30px 0;
+}
+
+/* 📰 FEED DE PUBLICACIONES (ESTILO FACEBOOK) */
+.feed-rescate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 10px 100px;
+  gap: 25px;
+}
+
+/* 📦 TARJETA DE PUBLICACIÓN */
+.post-rescate {
+  background: var(--card);
+  width: 95%;
+  max-width: 650px;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.post-rescate:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+/* 🧍 ENCABEZADO */
+.post-header {
+  display: flex;
+  align-items: center;
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--border);
+  background-color: rgb(255, 255, 255);
+}
+
+.post-header .avatar {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  margin-right: 15px;
+  object-fit: cover;
+  border: 2px solid var(--accent);
+}
+
+.post-info h3 {
+  margin: 0;
+  color: var(--accent);
+  font-size: 18px;
+}
+
+.post-info .fecha {
+  font-size: 13px;
+  color: gray;
+  margin-top: 3px;
+}
+
+/* 📄 CONTENIDO */
+.post-body {
+  padding: 15px 20px;
+}
+
+.post-body p {
+  margin: 6px 0;
+  line-height: 1.4em;
+}
+
+.post-body img {
+  width: 100%;
+  border-radius: 10px;
+  margin-top: 10px;
+  object-fit: cover;
+  max-height: 500px;
+}
+
+/* 📞 PIE DE PUBLICACIÓN */
+.post-footer {
+  padding: 12px 20px 15px;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+  color: #333;
+  background-color: #fafafa;
+}
+
+/* ❤️ BOTONES DE INTERACCIÓN (opcional) */
+.post-actions {
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+
+.post-actions button {
+  background: none;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 15px;
+  transition: color 0.2s ease;
+}
+
+.post-actions button:hover {
+  color: var(--accent);
+}
+
+/* 🔘 BOTÓN FLOTANTE */
+.btn-flotante {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 14px 24px;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0px 4px 8px rgba(0,0,0,0.3);
+  transition: all 0.3s ease;
+  z-index: 1000;
+  font-weight: bold;
+}
+
+.btn-flotante:hover {
+  background-color: var(--accent-hover);
+  transform: scale(1.05);
+}
+
+/* 🪟 MODAL */
+.modal-rescate {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+  overflow-y: auto;
+  padding: 20px;
+  backdrop-filter: blur(5px);
+}
+
+.modal-content-rescate {
+  background: var(--card);
+  border-radius: 15px;
+  padding: 30px;
+  width: 90%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  position: relative;
+}
+
+/* ❌ BOTÓN CERRAR MODAL */
+.cerrar {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: var(--accent);
+}
+
+/* 🧭 ENCABEZADO MODAL */
+.modal-header-rescate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+  position: relative;
+}
+
+.modal-header-rescate img {
+  position: absolute;
+  left: 0;
+  width: 55px;
+  height: auto;
+  margin-left: 5px;
+}
+
+.modal-header-rescate h2 {
+  text-align: center;
+  flex: 1;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 22px;
+}
+
+/* 📋 FORMULARIO */
+.formulario-rescate label {
+  display: block;
+  margin-top: 10px;
+  font-weight: bold;
+  color: var(--accent);
+}
+
+.formulario-rescate input,
+.formulario-rescate select,
+.formulario-rescate textarea {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+/* 💾 BOTÓN GUARDAR */
+.btn-guardar {
+  display: block;
+  margin: 20px auto 0;
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 12px 24px;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0px 4px 8px rgba(0,0,0,0.3);
+  transition: all 0.3s ease;
+  font-weight: bold;
+}
+
+.btn-guardar:hover {
+  background-color: var(--accent-hover);
+  transform: scale(1.05);
+}
+
+/* 📱 RESPONSIVE */
+@media (max-width: 600px) {
+  .post-header .avatar {
+    width: 45px;
+    height: 45px;
+  }
+
+  .post-info h3 {
+    font-size: 16px;
+  }
+
+  .post-body img {
+    max-height: 300px;
+  }
+
+  .btn-flotante {
+    bottom: 20px;
+    right: 20px;
+    padding: 10px 18px;
+    font-size: 14px;
+  }
+}
+.centrarBarra {
+  display: flex;            
+  justify-content: center;  
+  align-items: center;     
+  height: 60px;             
+}
+
+.buscarRescate {
+  width: 50%;               
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  font-size: 14px;
+}
+/* 🔘 Botones al lado de la barra */
+.botones-barra {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: 15px;
+}
+
+.btn-barra {
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 16px;
+  font-size: 14px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn-barra:hover {
+  background-color: var(--accent-hover);
+}
+/* 🪟 Cuadro de confirmación personalizado */
+.botones-confirmacion {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.btn-rojo {
+  background-color: #ff4a4a;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 20px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-rojo:hover {
+  background-color: #d93d3d;
+}
+
+.btn-gris {
+  background-color: #dcdcdc;
+  color: #333;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-gris:hover {
+  background-color: #bdbdbd;
+}
+
+.btn-azul {
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 20px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-azul:hover {
+  background-color: var(--accent-hover);
+}
+/* 🔴 Modal general */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+/* 🔴 Contenido del modal de edición */
+.modal-contenido.editar {
+  background: #fff;
+  padding: 25px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+  border-top: 6px solid #e63946; /* Rojo elegante */
+  animation: aparecer 0.3s ease;
+}
+
+.modal-contenido.editar h2 {
+  color: #e63946;
+  margin-bottom: 15px;
+}
+
+.modal-contenido.editar input,
+.modal-contenido.editar textarea {
+  width: 90%;
+  padding: 8px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  outline: none;
+}
+
+.modal-contenido.editar .acciones {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 15px;
+}
+
+.modal-contenido.editar .aceptar {
+  background: #e63946;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.modal-contenido.editar .aceptar:hover {
+  background: #c71c2f;
+}
+
+.modal-contenido.editar .cancelar {
+  background: #999;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.modal-contenido.editar .cancelar:hover {
+  background: #777;
+}
+
+@keyframes aparecer {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+/* 🪶 Modal de edición mejor alineado */
+#modalEditar .modal-content-rescate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+}
+
+#modalEditar h2 {
+  text-align: center;
+  margin-bottom: 15px;
+  color: var(--accent);
+}
+
+/* 📋 Formulario */
+#modalEditar form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#modalEditar label {
+  font-weight: bold;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+#modalEditar input[type="text"],
+#modalEditar textarea,
+#modalEditar input[type="file"] {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  resize: none;
+  box-sizing: border-box;
+}
+
+/* 📎 Input file personalizado */
+#modalEditar input[type="file"] {
+  background-color: #fafafa;
+  cursor: pointer;
+}
+
+#modalEditar input[type="file"]::-webkit-file-upload-button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+#modalEditar input[type="file"]::-webkit-file-upload-button:hover {
+  background: var(--accent-hover);
+}
+
+/* ⚙️ Botones de acción */
+#modalEditar .botones-confirmacion {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+#modalEditar .btn-azul,
+#modalEditar .btn-gris {
+  width: 140px;
+  padding: 10px 0;
+  font-size: 15px;
+  border-radius: 12px;
+}
+
+/* ❌ Botón cerrar */
+#modalEditar .cerrar {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 26px;
+  color: var(--accent);
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+#modalEditar .cerrar:hover {
+  color: var(--accent-hover);
+}

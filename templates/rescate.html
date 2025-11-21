@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>🐾 Reportes de rescate animal</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/rescate.css') }}">
+  <link rel="icon" href="{{ url_for('static', filename='images/logo.png') }}" type="image/png">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+
+<body>
+  {% include 'complements/navbar.html' %}
+  
+  <h1>🐾 Reportes de rescate animal</h1>
+  
+  <!-- 🔘 Barra con botones -->
+  <div class="centrarBarra">
+    <div class="botones-barra">
+      <button class="btn-barra" id="btnEditar">✏️ Editar</button>
+    </div>
+    <input type="text" id="searchAnimales" placeholder="Buscar animales..." class="buscarRescate">
+  </div>
+
+  <div class="feed-rescate" id="contenedor-rescates"></div>
+
+  <form method="POST" action="limitar_usuario2">
+    <button id="abrirFormulario" class="btn-flotante">🚨 Reportar animal en calle</button>
+  </form>
+
+  {% include 'complements/notificacion.html' %}
+
+  <!-- Modal de reporte -->
+  <div id="modalFormulario" class="modal-rescate" aria-hidden="true">
+    <div class="modal-content-rescate" role="dialog" aria-modal="true">
+      <button class="cerrar" aria-label="Cerrar">&times;</button>
+      
+      <div class="modal-header-rescate">
+        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo ResQ">
+        <h2>Reportar Animal en Situación de Calle</h2>
+      </div>
+
+      <form action="/guardar_reporte" method="POST" enctype="multipart/form-data" class="formulario-rescate">
+
+        <label for="ubicacion_visto">Ubicación donde fue visto:</label>
+        <input id="ubicacion_visto" name="ubicacion_visto" type="text" required>
+
+        <label for="descripcion">Descripción del animal y situación:</label>
+        <textarea id="descripcion" name="descripcion" rows="3"></textarea>
+
+        <label for="foto_animal">Foto del animal:</label>
+        <input id="foto_animal" name="foto_animal" type="file" accept="image/*">
+
+        <button type="submit" class="btn-guardar">Enviar reporte</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    let reportesGlobal = [];
+
+    fetch('/api/reportes_rescate')
+      .then(res => res.json())
+      .then(reportes => {
+        reportesGlobal = reportes; 
+        renderizarReportes(reportesGlobal);
+      });
+
+    function renderizarReportes(reportes) {
+      const contenedor = document.getElementById('contenedor-rescates');
+      contenedor.innerHTML = '';
+
+      reportes.forEach(rep => {
+        const div = document.createElement('div');
+        div.className = 'post-rescate';
+
+        let imgSrc = 'https://via.placeholder.com/600x400?text=Sin+Foto';
+        if (rep.foto_blob) imgSrc = rep.foto_blob;
+
+        div.innerHTML = `
+          <div class="post-header">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Usuario" class="avatar">
+            <div class="post-info">
+              <h3>${rep.nombre_reportante || 'Reportante anónimo'}</h3>
+              <p class="fecha">${new Date(rep.fecha_reporte).toLocaleString()}</p>
+            </div>
+          </div>
+
+          <div class="post-body">
+            <p><strong>📍 Ubicación:</strong> ${rep.ubicacion_visto || 'No especificada'}</p>
+            <p>${rep.descripcion || ''}</p>
+            <img src="${imgSrc}" alt="Animal reportado">
+          </div>
+
+          <div class="post-footer">
+            <p><strong>📞 Teléfono:</strong> ${rep.telefono_reportante || 'No disponible'}</p>
+            <p><strong>✉️ Correo:</strong> ${rep.email_reportante || 'No proporcionado'}</p>
+          </div>
+        `;
+        contenedor.appendChild(div);
+      });
+    }
+
+    // 🔍 Buscador
+    const inputSearch = document.getElementById('searchAnimales');
+    inputSearch.addEventListener('input', () => {
+      const texto = inputSearch.value.toLowerCase();
+      const filtrados = reportesGlobal.filter(rep => {
+        const fechaStr = new Date(rep.fecha_reporte).toLocaleDateString();
+        return (
+          (rep.nombre_reportante || '').toLowerCase().includes(texto) ||
+          (rep.ubicacion_visto || '').toLowerCase().includes(texto) ||
+          (rep.descripcion || '').toLowerCase().includes(texto) ||
+          (rep.email_reportante || '').toLowerCase().includes(texto) ||
+          (rep.telefono_reportante || '').toLowerCase().includes(texto) ||
+          fechaStr.includes(texto)
+        );
+      });
+      renderizarReportes(filtrados);
+    });
+
+    // --- BOTÓN EDITAR ---
+    document.getElementById('btnEditar').addEventListener('click', async () => {
+      const res = await fetch('/verificar_sesion');
+      const data = await res.json();
+      if (data.sesion_activa) {
+        window.location.href = '/mis_reportes';
+      } else {
+        alert('Debes iniciar sesión para editar tus publicaciones.');
+      }
+    });
+
+    // --- MODAL ---
+    const modal = document.getElementById('modalFormulario');
+    const abrirBtn = document.getElementById('abrirFormulario');
+    const cerrarBtn = document.querySelector('.cerrar');
+
+    abrirBtn.addEventListener('click', async (e) => {
+      e.preventDefault();
+      const res = await fetch('/limitar_usuario2', { method: 'POST' });
+      if (res.status === 204) {
+        modal.style.display = 'flex';
+        modal.setAttribute('aria-hidden', 'false');
+      } else if (res.redirected) {
+        window.location.href = res.url;
+      }
+    });
+
+    cerrarBtn.addEventListener('click', () => {
+      modal.style.display = 'none';
+      modal.setAttribute('aria-hidden', 'true');
+    });
+
+    window.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.style.display = 'none';
+        modal.setAttribute('aria-hidden', 'true');
+      }
+    });
+  </script>
+</body>
+</html>
+

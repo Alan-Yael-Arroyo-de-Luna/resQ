@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Nuevo Animal</title>
+  <link rel="icon" href="{{ url_for('static', filename='images/logo.png') }}" type="image/png">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/editoradmin.css') }}">
+</head>
+<body>
+  <div class="form-container">
+    <h2>Registrar nuevo animal</h2>
+    <form method="POST" action="/guardar-animal2" enctype="multipart/form-data">
+      <label>Nombre:</label>
+      <input type="text" name="nombre" required>
+
+      <label>Especie:</label>
+      <input type="text" name="especie" required>
+
+      <label>Sexo:</label>
+      <select name="sexo" required>
+        <option value="Macho">Macho</option>
+        <option value="Hembra">Hembra</option>
+      </select>
+
+      <label>Estado de salud:</label>
+      <input type="text" name="estado_salud">
+
+      <label>Fecha de rescate:</label>
+      <input type="date" name="fecha_rescate">
+
+      <label>Ubicación actual:</label>
+      <input type="text" name="ubicacion_actual">
+
+      <label>Estado:</label>
+      <select name="estado">
+        <option value="En adopcion">En adopción</option>
+        <option value="Adoptado">Adoptado</option>
+        <option value="En tratamiento">En tratamiento</option>
+      </select>
+
+      <label>Foto del animal:</label>
+      <input type="file" name="foto" accept="image/*">
+
+      <label>Descripción:</label>
+      <textarea name="descripcion" rows="3"></textarea>
+
+      <button type="submit" class="btn-save">Guardar</button>
+      <p class="note">Refugio Animal • Amor y cuidado para todos 🐾</p>
+    </form>
+  </div>
+</body>
+</html>

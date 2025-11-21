@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Nuevo Usuario</title>
+  <link rel="icon" href="{{ url_for('static', filename='images/logo.png') }}" type="image/png">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/editoradmin.css') }}">
+</head>
+<body>
+  <div class="form-container">
+    <h2>Agregar Nuevo Usuario</h2>
+    <form method="POST" action="/guardar-usuario">
+      <label for="nombre">Nombre:</label>
+      <input type="text" id="nombre" name="nombre" required>
+
+      <label for="correo">Correo Electrónico:</label>
+      <input type="email" id="correo" name="correo" required>
+
+      <label for="Contraseña">Contraseña:</label>
+      <input type="password" id="Contraseña" name="Contraseña" required>
+
+      <label for="Telefono">Telefono:</label>
+      <input type="text" id="Telefono" name="Telefono" required>
+
+      <label for="rol">Rol:</label>
+      <input type="text" id="rol" name="rol">
+
+      <button type="submit" class="btn-save">Guardar</button>
+    </form>
+  </div>
+</body>
+</html>

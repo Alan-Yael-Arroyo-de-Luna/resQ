@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Editar Publicación</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/editoradmin.css') }}">
+  <link rel="icon" href="{{ url_for('static', filename='images/logo.png') }}" type="image/png">
+</head>
+<body>
+  <div class="form-container">
+    <h2>Editar Publicación</h2>
+    <form method="POST" action="/actualizar-publicacion" enctype="multipart/form-data">
+      <label for="id_reporte">ID de la Publicación:</label>
+      <input type="text" id="id_reporte" name="id_reporte" required>
+
+      <div class="bsucar">
+        <input type="text" id="id" name="id" required>
+        <input type="button" id="buscare" name="buscar">
+      </div>
+
+      <label for="nombre_reportante">Nombre del reportante:</label>
+      <input type="text" id="nombre_reportante" name="nombre_reportante">
+
+      <label for="telefono_reportante">Teléfono del reportante:</label>
+      <input type="text" id="telefono_reportante" name="telefono_reportante">
+
+      <label for="email_reportante">Email del reportante:</label>
+      <input type="email" id="email_reportante" name="email_reportante">
+
+      <label for="id_usuario">ID de usuario (opcional):</label>
+      <input type="text" id="id_usuario" name="id_usuario">
+
+      <label for="descripcion">Descripción:</label>
+      <textarea id="descripcion" name="descripcion" rows="5" ></textarea>
+
+      <label for="ubicacion_visto">Ubicación donde se vio al animal:</label>
+      <input type="text" id="ubicacion_visto" name="ubicacion_visto" >
+
+      <label for="fecha_reporte">Fecha de reporte:</label>
+      <input type="datetime-local" id="fecha_reporte" name="fecha_reporte">
+
+      <label for="foto_animal">Foto del animal:</label>
+      <input type="file" id="foto_animal" name="foto_animal" accept="image/*">
+
+      <button type="submit" class="btn-edit">Actualizar Publicación</button>
+    </form>
+    <script>
+      </script>
+  </div>
+</body>
+</html>
+

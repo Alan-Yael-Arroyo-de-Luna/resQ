@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rescate Peludos</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+  <link rel="icon" href="{{ url_for('static', filename='images/logo.png') }}" type="image/png">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body>
+  {% include 'complements/navbar.html' %}
+  <div class="hero-background">
+    <div class="hero-text">
+      <h1 class="animated-text">Salva una vida <span>adopta</span></h1>
+    </div>
+  </div>
+
+  <section class="quienes-somos">
+    <div class="container">
+      <h2>¿Quiénes somos?</h2>
+      <p>
+        Somos <strong>Rescate Peludos</strong>, una fundación comprometida con el rescate, rehabilitación y adopción de animales en situación vulnerable. Nuestra misión es darles una segunda oportunidad a quienes han sido abandonados, maltratados u olvidados.
+      </p>
+      <p>
+        Trabajamos con amor, respeto y responsabilidad, conectando peluditos con familias que desean cambiar vidas. Además, promovemos la educación sobre el bienestar animal.
+      </p>
+      <p class="cta">
+        🐾 <strong>Gracias por ser parte de esta causa.</strong> Juntos, hacemos la diferencia.
+      </p>
+    </div>
+  </section>
+
+</body>
+</html>

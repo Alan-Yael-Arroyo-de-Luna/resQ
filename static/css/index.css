@@ -1,0 +1,154 @@
+:root {
+  --white: #ffffff;
+  --accent: #ff6b6b;
+  --shadow: rgba(0, 0, 0, 0.4);
+  --font: 'Inter', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html {
+  height: 100%;
+  font-family: var(--font);
+  background-image: url('../images/puppy-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* Menú superior */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background: rgba(0, 0, 0, 0.4);
+  color: var(--white);
+}
+
+.nav-link {
+  margin-right: 20px;
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+.nav-link:hover {
+  color: var(--accent);
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-info {
+  font-weight: 600;
+  color: var(--white);
+}
+
+/* Botones */
+.btn-logout,
+.btn-login {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--accent);
+  color: var(--white);
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn-logout:hover,
+.btn-login:hover {
+  background-color: #ff4c4c;
+}
+
+/* Fondo principal */
+.hero-background {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Texto centrado */
+.hero-text {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  text-align: center;
+  padding-top: 270px; /* 👈 Esto baja el título */
+  padding-bottom: 40px;
+}
+
+.hero-text h1 {
+  font-size: 60px;
+  font-weight: 800;
+  color: var(--white);
+  text-shadow: 2px 2px 8px var(--shadow);
+}
+
+.hero-text span {
+  color: var(--accent);
+}
+
+.animated-text {
+  animation: fadeInUp 2s ease-out;
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Sección ¿Quiénes somos? */
+.quienes-somos {
+  background: rgba(0, 0, 0, 0.5);
+  padding: 60px 20px;
+  margin-top: 580px; /* 👈 Esto baja la sección aún más */
+  color: var(--white);
+  font-family: var(--font);
+}
+
+.quienes-somos .container {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.quienes-somos h2 {
+  font-size: 2.2em;
+  margin-bottom: 25px;
+  color: #ffd699;
+}
+
+.quienes-somos p {
+  font-size: 1.15em;
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+
+.quienes-somos .cta {
+  font-weight: bold;
+  color: #ffcc66;
+  font-size: 1.3em;
+}

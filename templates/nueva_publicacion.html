@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Nueva Publicación</title>
+  <link rel="icon" href="{{ url_for('static', filename='images/logo.png') }}" type="image/png">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/editoradmin.css') }}">
+</head>
+<body>
+  <div class="form-container">
+    <h2>Crear Nueva Publicación</h2>
+    <form method="POST" action="/guardar-publicacion" enctype="multipart/form-data">
+      
+      <label for="descripcion">Descripción:</label>
+      <textarea id="descripcion" name="descripcion" rows="5" required></textarea>
+
+      <label for="ubicacion_visto">Ubicación donde se vio al animal:</label>
+      <input type="text" id="ubicacion_visto" name="ubicacion_visto" required>
+
+      <label for="foto_animal">Foto del animal:</label>
+      <input type="file" id="foto_animal" name="foto_animal" accept="image/*">
+
+      <button type="submit" class="btn-save">Publicar</button>
+    </form>
+  </div>
+</body>
+</html>
